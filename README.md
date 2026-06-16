@@ -51,18 +51,48 @@ for inf in reasoner.discover():
     # source=raise taxes, target=protests, relation_type=causes, confidence=0.515
 ```
 
+## Installation
+
+The core library has one dependency (`networkx`). The prototype's LLM extraction
+and the Streamlit UI are **optional extras** — install only what you need.
+
+```bash
+# 1. Core library only (chain reasoning over a store you fill yourself)
+pip install networkx
+
+# 2. Core + LLM extraction (prototype/pipeline.py, dspy_extractor, llm_extractor)
+pip install -e ".[extract]"      # adds openai + dspy
+
+# 3. Core + Streamlit web UI (prototype/app.py)
+pip install -e ".[app]"          # adds streamlit + pyvis + python-docx + pypdf2
+
+# 4. Everything (extract + app UI)
+pip install -e ".[extract,app]"
+```
+
+> If you skipped step 3/4, the network-graph tab in the web UI will show
+> `pyvis not installed` — that's expected. Install `[app]` to fix it.
+
+Run the tests to confirm the install:
+
+```bash
+python tests/test_smoke.py
+```
+
 ### From raw text (LLM extraction)
 
 The prototype pipeline chunks a document, asks an LLM to extract
 entities/events/relations, then loads them into a store:
 
 ```bash
-# Set your API key first
+# Install the extract extra first:  pip install -e ".[extract]"
+# Set your API key:  set OPENAI_API_KEY=sk-...   (Windows)
+#                    export OPENAI_API_KEY=sk-... (macOS/Linux)
 python prototype/pipeline.py path/to/novel.txt --model gpt-4o-mini
 # then in the interactive prompt: trace <entity> | between <a> <b> | search <kw>
 ```
 
-Or run the web UI:
+Or run the web UI (needs the `[app]` extra):
 
 ```bash
 streamlit run prototype/app.py
