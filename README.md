@@ -135,19 +135,6 @@ prototype/              # text → graph demo (Streamlit + CLI)
 ├── pipeline.py         # CLI: text → extract → store → query
 ├── dspy_extractor.py   # DSPy-based extraction (narrative + enterprise modes)
 └── llm_extractor.py    # plain OpenAI-compatible extraction
-
-docs/
-└── archive/            # historical design notes from earlier iterations
 ```
 
 ---
-
-## Why this exists
-
-This project went through an earlier, over-ambitious phase as a "generic causal
-architecture" with dozens of modules, multiple storage backends, a game SDK, and
-a multi-agent simulator. Most of that was scaffolding around a small core. This
-repo is the core, stripped back to what actually does something useful, with the
-scope narrowed to a claim that holds up: **text in, queryable graph out.**
-
-The earlier design notes are kept under `docs/archive/` for reference.

@@ -39,6 +39,8 @@ data/
 .pytest_cache/
 .coverage
 htmlcov/
+lib/
+textkg.egg-info/
 
 # OS
 .DS_Store
