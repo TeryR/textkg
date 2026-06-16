@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+build/
+dist/
+*.egg-info/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Secrets
+.env
+.pgpass
+ssh.txt
+*.pem
+*_rsa
+id_rsa*
+
+# Logs
+*.log
+logs/
+
+# Data / caches
+data/
+*.db
+*.sqlite
+*.pkl
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Prototype — local secrets and generated artifacts
+prototype/.apikey
+prototype/cache/
+prototype/*_output.json
+prototype/graph_output.json
+
+# Playwright MCP local state
+.playwright-mcp/

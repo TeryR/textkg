@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "textkg"
+version = "1.0.0"
+description = "Turn text into a queryable knowledge graph — LLM extraction + confidence-decayed chain reasoning"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "TeryR"}
+]
+keywords = [
+    "knowledge-graph",
+    "information-extraction",
+    "llm",
+    "text-mining",
+]
+
+dependencies = [
+    "networkx>=3.0",
+]
+
+[project.optional-dependencies]
+# LLM extraction used by the prototype app
+extract = [
+    "openai>=1.0",
+    "dspy-ai>=2.0",
+]
+# Streamlit demo UI (prototype/app.py)
+app = [
+    "streamlit>=1.30",
+    "pyvis>=0.3",
+    "python-docx>=1.0",
+    "pypdf2>=3.0",
+]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.urls]
+Repository = "https://github.com/TeryR/textkg"
+
+[tool.setuptools.packages.find]
+include = ["textkg*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
